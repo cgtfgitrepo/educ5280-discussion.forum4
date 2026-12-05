@@ -4,7 +4,7 @@ A three-page field handbook for a six-month workplace placement in the welding a
 
 ## The handbook
 
-1. **[Placement Guide](https://cgtfgitrepo.github.io/educ5280-discussion.forum4/)**: placement structure, supervisor orientation, roles and the critical safety gate.
+1. **[Placement Guide](https://cgtfgitrepo.github.io/educ5280-discussion.forum4/index.html)**: placement structure, supervisor orientation, roles and the critical safety gate.
 2. **[Assessment Rubric](https://cgtfgitrepo.github.io/educ5280-discussion.forum4/rubric.html)**: the shared workplace PBL rubric, scoring criteria and evaluation record.
 3. **[Logbook and Glossary](https://cgtfgitrepo.github.io/educ5280-discussion.forum4/logbook.html)**: a logbook template built on three feedback questions, a worked example and a bilingual English–Arabic glossary.
 
