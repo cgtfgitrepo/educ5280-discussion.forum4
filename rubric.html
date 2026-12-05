@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessment Rubric · Power Utility Co-op Field Handbook</title>
+
+<style>
+  /* Self-contained styles (colours from the EDUC 5271 site; no external files) */
+  body { margin: 0; background: #ffffff; font-family: Arial, Helvetica, sans-serif; color: #001f5b; }
+  .educ-grade-books { max-width: 1200px; width: 100%; margin: 0 auto; padding: 20px; box-sizing: border-box; }
+  .educ-category-bar { max-width: 1150px; width: 100%; margin: 30px auto 0 auto; padding: 12px 18px; background: #DAA520; color: #001f5b; font-weight: bold; text-align: left; border-radius: 8px 8px 0 0; box-sizing: border-box; letter-spacing: 1px; text-transform: uppercase; }
+  .educ-category-bar .ar { text-transform: none; letter-spacing: 0; font-weight: bold; }
+  .educ-book-card { max-width: 1150px; width: 100%; margin: 0 auto 28px auto; padding: 28px; background: #002b7f; color: #ffffff; border-left: 2px solid #DAA520; border-right: 2px solid #DAA520; border-bottom: 2px solid #DAA520; box-sizing: border-box; }
+  .educ-book-card h1, .educ-book-card h2 { color: #DAA520; text-align: center; margin-top: 0; font-family: Georgia, "Times New Roman", serif; }
+  .educ-book-card h1 { font-size: 30px; margin-bottom: 6px; }
+  .educ-book-card h2 { font-size: 24px; margin-bottom: 18px; }
+  .educ-book-card h3 { color: #DAA520; font-family: Georgia, "Times New Roman", serif; font-size: 19px; margin: 26px 0 10px 0; }
+  .educ-book-card h4 { color: #DAA520; font-weight: bold; margin-top: 22px; margin-bottom: 8px; }
+  .educ-book-card p, .educ-book-card li { color: #ffffff; font-size: 16px; line-height: 1.6; }
+  .educ-book-card a { color: #DAA520; }
+  .educ-book-card a:hover { color: #ffffff; }
+  .educ-book-card strong { color: #DAA520; }
+  .subtitle { text-align: center; margin: 0 0 4px 0; }
+  .subtitle-ar { display: block; text-align: center; color: #DAA520; font-size: 18px; margin: 4px 0 0 0; }
+  .ar { font-family: "Noto Naskh Arabic", "Geeza Pro", "Arial", sans-serif; unicode-bidi: isolate; }
+  .ar-cell, .hb-table td.ar-cell, .hb-table th.ar-cell { text-align: right; direction: rtl; }
+
+  /* Navigation */
+  .hb-nav { max-width: 1150px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px 0; }
+  .hb-nav a { display: inline-block; padding: 8px 14px; border: 1px solid #DAA520; border-radius: 6px; background: #001a4d; color: #DAA520; text-decoration: none; font-weight: bold; font-size: 15px; }
+  .hb-nav a:hover { background: #DAA520; color: #001f5b; }
+  .hb-nav a[aria-current="page"] { background: #DAA520; color: #001f5b; }
+
+  /* Boxes */
+  .educ-book-meta, .educ-question-box, .educ-literacy-box { width: 100%; box-sizing: border-box; background: #001a4d; color: #ffffff; border: 1px solid #DAA520; padding: 14px 18px; margin: 18px 0; border-radius: 8px; }
+  .educ-book-meta p, .educ-question-box p, .educ-literacy-box p { margin: 6px 0; }
+  .gate-box { background: #3a0d12; border: 2px solid #e0565b; border-left: 8px solid #e0565b; border-radius: 8px; padding: 14px 18px; margin: 20px 0; }
+  .gate-box p { margin: 6px 0; }
+  .gate-box strong { color: #ffb3b5; }
+  .free-box { background: #0b3d1f; border: 1px solid #DAA520; border-left: 8px solid #DAA520; border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
+
+  /* Tables */
+  .table-scroll { width: 100%; overflow-x: auto; }
+  .hb-table, .rubric-table, .convert-table, .details-table, .record-table {
+    border-collapse: collapse; background: #001a4d; color: #ffffff; font-size: 15px; line-height: 1.5; }
+  .hb-table, .rubric-table, .details-table, .record-table { width: 100%; }
+  .rubric-table { min-width: 900px; }
+  .hb-table { min-width: 720px; }
+  .record-table { min-width: 760px; }
+  .hb-table th, .hb-table td, .rubric-table th, .rubric-table td, .convert-table th, .convert-table td,
+  .details-table th, .details-table td, .record-table th, .record-table td {
+    border: 1px solid #DAA520; padding: 10px 12px; vertical-align: top; text-align: left; }
+  .hb-table thead th, .rubric-table thead th, .convert-table thead th, .record-table thead th { background: #DAA520; color: #001f5b; font-weight: bold; }
+  .rubric-table thead th .hdr-sub, .hb-table thead th .hdr-sub { display: block; font-weight: normal; font-size: 13px; }
+  .rubric-table tbody th { width: 17%; font-weight: normal; }
+  .rubric-table tbody th strong { color: #DAA520; }
+  .rubric-table tbody th .ar { display: block; color: #ffffff; margin-top: 4px; }
+  .rubric-table td.score, .rubric-table thead th.score { width: 9%; text-align: center; white-space: nowrap; }
+  .rubric-table tr.total th, .rubric-table tr.total td { font-weight: bold; }
+  .rubric-table tr.gate th { border-left: 6px solid #e0565b; }
+  .rubric-table .added { color: #DAA520; }
+  .details-table th { width: 30%; color: #DAA520; }
+  .details-table td { height: 26px; }
+  .record-table td { height: 34px; text-align: center; }
+  .record-table th[scope="row"] { color: #DAA520; text-align: left; }
+  .convert-table { margin: 6px 0 16px 0; }
+  .convert-table th, .convert-table td { padding: 8px 18px; text-align: center; }
+  .hb-table td.acr, .hb-table th.acr { white-space: nowrap; font-weight: bold; color: #DAA520; }
+
+  /* Timeline */
+  .timeline { list-style: none; padding: 0; margin: 10px 0; }
+  .timeline li { border-left: 4px solid #DAA520; padding: 6px 0 10px 16px; margin: 0 0 6px 6px; }
+  .timeline .when { display: block; color: #DAA520; font-weight: bold; }
+
+  /* Logbook template */
+  .template { border: 2px dashed #DAA520; border-radius: 8px; padding: 16px 18px; margin: 18px 0; background: #001a4d; }
+  .template .q { color: #DAA520; font-weight: bold; margin: 14px 0 4px 0; }
+  .template .lines { border-bottom: 1px solid #6b7fae; height: 26px; margin: 4px 0; }
+  .example { border-left: 6px solid #DAA520; background: #00143d; padding: 12px 18px; margin: 18px 0; border-radius: 0 8px 8px 0; }
+  .example p { margin: 8px 0; }
+
+  .refs p { padding-left: 2em; text-indent: -2em; }
+  .hb-footer { max-width: 1150px; margin: 0 auto 30px auto; color: #001f5b; font-size: 14px; text-align: center; line-height: 1.6; }
+  .hb-footer a { color: #002b7f; }
+
+  @media (max-width: 800px) {
+    .educ-book-card { padding: 18px; }
+    .educ-book-card h1 { font-size: 24px; }
+  }
+  @media print {
+    .hb-nav { display: none; }
+    .table-scroll { overflow: visible; }
+    .rubric-table, .hb-table, .record-table { min-width: 0; }
+    .educ-book-card { page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+  }
+</style>
+
+</head>
+<body>
+<div class="educ-grade-books">
+<nav class="hb-nav" aria-label="Handbook pages"><a href="index.html">1. Placement Guide</a><a href="rubric.html" aria-current="page">2. Assessment Rubric</a><a href="logbook.html">3. Logbook &amp; Glossary</a></nav>
+
+  <div class="educ-category-bar">Field Handbook, Page 2 of 3 · Workplace Project-Based Learning (PBL) Rubric</div>
+  <div class="educ-book-card">
+    <h2>Workplace PBL Rubric · <span lang="ar" dir="rtl" class="ar">معيار التقييم</span></h2>
+    <p>Field supervisors and college assessors use this one rubric. Each criterion describes what the trainee can be <em>seen to do</em> and <em>heard to say</em>, so that supervisors with different levels of assessment experience reach the same judgement. Text in <span class="added">gold</span> marks additions to the original portfolio criteria.</p>
+
+    <div class="table-scroll">
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th scope="col">Criteria<span class="hdr-sub"><span lang="ar" dir="rtl" class="ar">معيار التقييم</span></span></th>
+            <th scope="col">1 · Emerging<span class="hdr-sub">Fail / Retraining</span></th>
+            <th scope="col">2 · Developing<span class="hdr-sub">Needs Support</span></th>
+            <th scope="col">3 · Proficient<span class="hdr-sub">Graduation Ready</span></th>
+            <th scope="col">4 · Exemplary<span class="hdr-sub">Industry Distinction</span></th>
+            <th scope="col" class="score">Score (1–4)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="gate">
+            <th scope="row"><strong>1. HSE Compliance &amp; PTW</strong><br><em>(Critical Gate)</em><span lang="ar" dir="rtl" class="ar">السلامة وتصاريح العمل</span></th>
+            <td>Fails to follow Saudi utility HSE rules, LOTO, or fall-arrest checks; misunderstands English PTW restrictions.</td><td>Complies with PPE and site safety rules under direct supervision; recognises basic English hazard signs.</td><td>Independently verifies English PTW conditions, LOTO tags, heat-stress limits, and rigging and hot-work checks before starting.</td><td>Proactively spots hidden field hazards (induced voltage, heat fatigue, fumes), pauses work, and briefs the crew in Arabic and English.</td>
+            <td class="score"></td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>2. Applied Technical English &amp; Manuals</strong><span lang="ar" dir="rtl" class="ar">اللغة الإنجليزية الفنية والأدلة</span></th>
+            <td>Guesses instead of reading English OEM manuals, Welding Procedure Specifications (WPS), or SEC standards.</td><td>Extracts basic numbers from English diagrams and tables with help; struggles with complex OEM instructions.</td><td>Independently navigates English OEM manuals, sag/tension charts, and WPS documents to apply exact tolerances.</td><td>Cross-references complex English schematics and fault manuals independently; translates key specifications into Arabic for crew briefings.</td>
+            <td class="score"></td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>3. Trade Execution (Welding / Lines)</strong><span lang="ar" dir="rtl" class="ar">التنفيذ الفني الميداني</span></th>
+            <td>Welds fail visual or NDT checks; conductor sag, tension, or pole hardware installs fall outside tolerance. <span class='added'>Cannot say why a step is done.</span></td><td>Completes routine joints or standard pole-line assemblies with minor rework to meet utility inspection rules. <span class='added'>Explains some steps in English with prompting.</span></td><td>Consistently delivers code-compliant welds (ASME/AWS) or properly tensioned, grounded spans matching English specifications on time. <span class='added'>Explains in English why each step is done.</span></td><td>Delivers zero-defect work under harsh desert field conditions while maintaining high productivity and strict utility compliance. <span class='added'>Explains the reasons for each step and the risks of skipping it.</span></td>
+            <td class="score"></td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>4. Bilingual Crew &amp; Radio Comms</strong><span lang="ar" dir="rtl" class="ar">التواصل الميداني واللاسلكي</span></th>
+            <td>Fails to understand or confirm standard English safety and rigging callouts; works without verifying instructions.</td><td>Uses basic English technical terms during routine tasks; switches to Arabic ambiguously during complex manoeuvres.</td><td>Uses clear, standardised English safety terms (<em>Clear</em>, <em>Tension on</em>, <em>Emergency stop</em>) and executes 3-way repeat-backs reliably.</td><td>Bridges communication seamlessly across mixed-nationality crews, confirming English commands clearly in Arabic and English.</td>
+            <td class="score"></td>
+          </tr>
+          <tr>
+            <th scope="row"><strong>5. Problem-Solving &amp; OJT Logbook</strong><span lang="ar" dir="rtl" class="ar">حل المشكلات وسجل التدريب</span></th>
+            <td>Freezes or improvises unsafely during equipment faults; English OJT logbook is incomplete or copied.</td><td>Resolves routine issues (wire feed, hardware fit) after supervisor diagnosis; writes brief, basic English log entries.</td><td>Diagnoses common machine or rigging faults using English OEM fault trees; maintains an accurate English logbook in which <span class='added'>every entry answers the three feedback questions</span>.</td><td>Resolves complex field bottlenecks safely, documents root causes in clear technical English, <span class='added'>sets own next steps from feedback,</span> and presents a strong capstone study.</td>
+            <td class="score"></td>
+          </tr>
+          <tr class="total">
+            <th scope="row"><strong>Total and overall level</strong></th>
+            <td></td><td></td><td></td><td></td>
+            <td class="score">/20 · Level ___</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Scoring Criteria</h3>
+    <p>Give each criterion the score that matches its level (Level 1 = 1, Level 2 = 2, Level 3 = 3, Level 4 = 4). Add the five scores for a total out of 20, then convert the total to an overall level:</p>
+    <table class="convert-table">
+      <thead><tr><th scope="col">Total score (out of 20)</th><th scope="col">Overall level</th></tr></thead>
+      <tbody>
+        <tr><td>5–7</td><td>Level 1 · Emerging</td></tr>
+        <tr><td>8–12</td><td>Level 2 · Developing</td></tr>
+        <tr><td>13–17</td><td>Level 3 · Proficient</td></tr>
+        <tr><td>18–20</td><td>Level 4 · Exemplary</td></tr>
+      </tbody>
+    </table>
+    <p>These bands are the average criterion score rounded to the nearest level.</p>
+
+    <div class="gate-box" role="note">
+      <p><strong>Safety gate rule.</strong> A score of 1 in HSE Compliance &amp; PTW pauses work and requires retraining, whatever the total. During Months 1–2, a trainee must reach Level 3 in HSE before performing live tasks. At the Month 3 review, any score of 1 or 2 triggers a 90-day coaching plan led by the college coach.</p>
+    </div>
+  </div>
+
+  <div class="educ-category-bar">Supervisor Evaluation Record · <span lang="ar" dir="rtl" class="ar">سجل تقييم المشرف الميداني</span></div>
+  <div class="educ-book-card">
+    <div class="table-scroll">
+      <table class="record-table">
+        <thead>
+          <tr><th scope="col">Review Stage</th><th scope="col">C1: HSE</th><th scope="col">C2: English</th><th scope="col">C3: Trade</th><th scope="col">C4: Comms</th><th scope="col">C5: Logbook</th><th scope="col">Total / 20</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Month 3 (Mid-Term)<br>Date: ________</th><td>__ / 4</td><td>__ / 4</td><td>__ / 4</td><td>__ / 4</td><td>__ / 4</td><td>___ / 20</td></tr>
+          <tr><th scope="row">Month 6 (Final Sign-Off)<br>Date: ________</th><td>__ / 4</td><td>__ / 4</td><td>__ / 4</td><td>__ / 4</td><td>__ / 4</td><td>___ / 20</td></tr>
+          <tr><th scope="row">Campus Defence (College Assessors)<br>Date: ________</th><td>__ / 4</td><td>__ / 4</td><td>__ / 4</td><td>__ / 4</td><td>__ / 4</td><td>___ / 20</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Supervisor Signature / <span lang="ar" dir="rtl" class="ar">توقيع المشرف</span>: ______________________ &nbsp;&nbsp; Trainee Signature / <span lang="ar" dir="rtl" class="ar">توقيع المتدرب</span>: ______________________</p>
+    <p>College Coach Signature: ______________________ &nbsp;&nbsp; College Assessor Signature: ______________________</p>
+  </div>
+
+  <div class="educ-category-bar">Using the Rubric Consistently</div>
+  <div class="educ-book-card">
+    <ul>
+      <li><strong>Calibrate before scoring.</strong> In the orientation, supervisors score sample logbook entries and field scenarios at each level and compare their scores with the coach's.</li>
+      <li><strong>Score what you see and hear.</strong> Base each score on observed work and on the trainee's explanation of it, not on attendance or attitude alone.</li>
+      <li><strong>Give feedback on the task, the process and self-regulation.</strong> Feedback about the person ("good worker") carries little information for learning (Hattie &amp; Timperley, 2007). Say what was done well, why it matters and what to do next.</li>
+      <li><strong>Compare scores.</strong> At the monthly coach visit and at the campus defence, large gaps between supervisor and college scores are discussed and resolved.</li>
+    </ul>
+    <p class="rubric-caption">Designed by Costanzo Ferraro, adapted from the original placement portfolio, and informed by Billett (2001), Hattie and Timperley (2007) and Tolentino (2009).</p>
+
+    <div class="refs">
+      <h4>References</h4>
+      <p>Billett, S. (2001). Learning through work: Workplace affordances and individual engagement. <em>Journal of Workplace Learning, 13</em>(5), 209–214. <a href="https://doi.org/10.1108/EUM0000000005548" target="_blank" rel="noopener noreferrer">https://doi.org/10.1108/EUM0000000005548</a></p>
+      <p>Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <em>Review of Educational Research, 77</em>(1), 81–112. <a href="https://doi.org/10.3102/003465430298487" target="_blank" rel="noopener noreferrer">https://doi.org/10.3102/003465430298487</a></p>
+      <p>Tolentino, L. R. (2009). Portfolio assessment: A celebration of learning. In C. Magno (Ed.), <em>The assessment handbook: PEMEA continuing education program</em> (Vol. 1, pp. 62–65). Philippine Educational Measurement and Evaluation Association. <a href="https://www.academia.edu/4019688/Portfolio_Assessment_A_Celebration_of_Learning" target="_blank" rel="noopener noreferrer">https://www.academia.edu/4019688/Portfolio_Assessment_A_Celebration_of_Learning</a></p>
+    </div>
+
+  </div>
+
+<nav class="hb-nav" aria-label="Handbook pages"><a href="index.html">1. Placement Guide</a><a href="rubric.html" aria-current="page">2. Assessment Rubric</a><a href="logbook.html">3. Logbook &amp; Glossary</a></nav>
+</div>
+
+<footer class="hb-footer">
+  Power Utility Co-op Training · Field Handbook (KSA) · Concept design by Costanzo Ferraro (2026), adapted from a placement portfolio book used at a Saudi vocational college.<br>
+  Free to use and adapt for any educational or training setting. A credit to the author is appreciated.
+</footer>
+
+</body>
+</html>

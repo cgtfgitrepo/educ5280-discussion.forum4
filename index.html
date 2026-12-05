@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placement Guide · Power Utility Co-op Field Handbook</title>
+
+<style>
+  /* Self-contained styles (colours from the EDUC 5271 site; no external files) */
+  body { margin: 0; background: #ffffff; font-family: Arial, Helvetica, sans-serif; color: #001f5b; }
+  .educ-grade-books { max-width: 1200px; width: 100%; margin: 0 auto; padding: 20px; box-sizing: border-box; }
+  .educ-category-bar { max-width: 1150px; width: 100%; margin: 30px auto 0 auto; padding: 12px 18px; background: #DAA520; color: #001f5b; font-weight: bold; text-align: left; border-radius: 8px 8px 0 0; box-sizing: border-box; letter-spacing: 1px; text-transform: uppercase; }
+  .educ-category-bar .ar { text-transform: none; letter-spacing: 0; font-weight: bold; }
+  .educ-book-card { max-width: 1150px; width: 100%; margin: 0 auto 28px auto; padding: 28px; background: #002b7f; color: #ffffff; border-left: 2px solid #DAA520; border-right: 2px solid #DAA520; border-bottom: 2px solid #DAA520; box-sizing: border-box; }
+  .educ-book-card h1, .educ-book-card h2 { color: #DAA520; text-align: center; margin-top: 0; font-family: Georgia, "Times New Roman", serif; }
+  .educ-book-card h1 { font-size: 30px; margin-bottom: 6px; }
+  .educ-book-card h2 { font-size: 24px; margin-bottom: 18px; }
+  .educ-book-card h3 { color: #DAA520; font-family: Georgia, "Times New Roman", serif; font-size: 19px; margin: 26px 0 10px 0; }
+  .educ-book-card h4 { color: #DAA520; font-weight: bold; margin-top: 22px; margin-bottom: 8px; }
+  .educ-book-card p, .educ-book-card li { color: #ffffff; font-size: 16px; line-height: 1.6; }
+  .educ-book-card a { color: #DAA520; }
+  .educ-book-card a:hover { color: #ffffff; }
+  .educ-book-card strong { color: #DAA520; }
+  .subtitle { text-align: center; margin: 0 0 4px 0; }
+  .subtitle-ar { display: block; text-align: center; color: #DAA520; font-size: 18px; margin: 4px 0 0 0; }
+  .ar { font-family: "Noto Naskh Arabic", "Geeza Pro", "Arial", sans-serif; unicode-bidi: isolate; }
+  .ar-cell, .hb-table td.ar-cell, .hb-table th.ar-cell { text-align: right; direction: rtl; }
+
+  /* Navigation */
+  .hb-nav { max-width: 1150px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px 0; }
+  .hb-nav a { display: inline-block; padding: 8px 14px; border: 1px solid #DAA520; border-radius: 6px; background: #001a4d; color: #DAA520; text-decoration: none; font-weight: bold; font-size: 15px; }
+  .hb-nav a:hover { background: #DAA520; color: #001f5b; }
+  .hb-nav a[aria-current="page"] { background: #DAA520; color: #001f5b; }
+
+  /* Boxes */
+  .educ-book-meta, .educ-question-box, .educ-literacy-box { width: 100%; box-sizing: border-box; background: #001a4d; color: #ffffff; border: 1px solid #DAA520; padding: 14px 18px; margin: 18px 0; border-radius: 8px; }
+  .educ-book-meta p, .educ-question-box p, .educ-literacy-box p { margin: 6px 0; }
+  .gate-box { background: #3a0d12; border: 2px solid #e0565b; border-left: 8px solid #e0565b; border-radius: 8px; padding: 14px 18px; margin: 20px 0; }
+  .gate-box p { margin: 6px 0; }
+  .gate-box strong { color: #ffb3b5; }
+  .free-box { background: #0b3d1f; border: 1px solid #DAA520; border-left: 8px solid #DAA520; border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
+
+  /* Tables */
+  .table-scroll { width: 100%; overflow-x: auto; }
+  .hb-table, .rubric-table, .convert-table, .details-table, .record-table {
+    border-collapse: collapse; background: #001a4d; color: #ffffff; font-size: 15px; line-height: 1.5; }
+  .hb-table, .rubric-table, .details-table, .record-table { width: 100%; }
+  .rubric-table { min-width: 900px; }
+  .hb-table { min-width: 720px; }
+  .record-table { min-width: 760px; }
+  .hb-table th, .hb-table td, .rubric-table th, .rubric-table td, .convert-table th, .convert-table td,
+  .details-table th, .details-table td, .record-table th, .record-table td {
+    border: 1px solid #DAA520; padding: 10px 12px; vertical-align: top; text-align: left; }
+  .hb-table thead th, .rubric-table thead th, .convert-table thead th, .record-table thead th { background: #DAA520; color: #001f5b; font-weight: bold; }
+  .rubric-table thead th .hdr-sub, .hb-table thead th .hdr-sub { display: block; font-weight: normal; font-size: 13px; }
+  .rubric-table tbody th { width: 17%; font-weight: normal; }
+  .rubric-table tbody th strong { color: #DAA520; }
+  .rubric-table tbody th .ar { display: block; color: #ffffff; margin-top: 4px; }
+  .rubric-table td.score, .rubric-table thead th.score { width: 9%; text-align: center; white-space: nowrap; }
+  .rubric-table tr.total th, .rubric-table tr.total td { font-weight: bold; }
+  .rubric-table tr.gate th { border-left: 6px solid #e0565b; }
+  .rubric-table .added { color: #DAA520; }
+  .details-table th { width: 30%; color: #DAA520; }
+  .details-table td { height: 26px; }
+  .record-table td { height: 34px; text-align: center; }
+  .record-table th[scope="row"] { color: #DAA520; text-align: left; }
+  .convert-table { margin: 6px 0 16px 0; }
+  .convert-table th, .convert-table td { padding: 8px 18px; text-align: center; }
+  .hb-table td.acr, .hb-table th.acr { white-space: nowrap; font-weight: bold; color: #DAA520; }
+
+  /* Timeline */
+  .timeline { list-style: none; padding: 0; margin: 10px 0; }
+  .timeline li { border-left: 4px solid #DAA520; padding: 6px 0 10px 16px; margin: 0 0 6px 6px; }
+  .timeline .when { display: block; color: #DAA520; font-weight: bold; }
+
+  /* Logbook template */
+  .template { border: 2px dashed #DAA520; border-radius: 8px; padding: 16px 18px; margin: 18px 0; background: #001a4d; }
+  .template .q { color: #DAA520; font-weight: bold; margin: 14px 0 4px 0; }
+  .template .lines { border-bottom: 1px solid #6b7fae; height: 26px; margin: 4px 0; }
+  .example { border-left: 6px solid #DAA520; background: #00143d; padding: 12px 18px; margin: 18px 0; border-radius: 0 8px 8px 0; }
+  .example p { margin: 8px 0; }
+
+  .refs p { padding-left: 2em; text-indent: -2em; }
+  .hb-footer { max-width: 1150px; margin: 0 auto 30px auto; color: #001f5b; font-size: 14px; text-align: center; line-height: 1.6; }
+  .hb-footer a { color: #002b7f; }
+
+  @media (max-width: 800px) {
+    .educ-book-card { padding: 18px; }
+    .educ-book-card h1 { font-size: 24px; }
+  }
+  @media print {
+    .hb-nav { display: none; }
+    .table-scroll { overflow: visible; }
+    .rubric-table, .hb-table, .record-table { min-width: 0; }
+    .educ-book-card { page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+  }
+</style>
+
+</head>
+<body>
+<div class="educ-grade-books">
+<nav class="hb-nav" aria-label="Handbook pages"><a href="index.html" aria-current="page">1. Placement Guide</a><a href="rubric.html">2. Assessment Rubric</a><a href="logbook.html">3. Logbook &amp; Glossary</a></nav>
+
+  <div class="educ-category-bar">EDUC 5280 · Unit 4 Discussion Forum · Field Handbook, Page 1 of 3</div>
+  <div class="educ-book-card">
+    <h1>Power Utility Co-op Field Handbook</h1>
+    <p class="subtitle">6-Month Workplace Placement: Welding &amp; Overhead Cable Technician Tracks</p>
+    <span class="subtitle-ar ar" lang="ar" dir="rtl">دليل التدريب التعاوني الميداني في قطاع الطاقة الكهربائية · مسار اللحام وفنيي الخطوط الهوائية</span>
+
+    <div class="educ-question-box">
+      <p><strong>About this handbook.</strong> This is a concept design. It adapts the placement portfolio book used at a Saudi vocational college into a single field handbook for trainees, workplace supervisors, college coaches and college assessors. It is not an official document of any utility or company.</p>
+      <p>The redesign rests on three ideas. A portfolio needs a clear purpose and should show the process of learning, not only finished work (Tolentino, 2009). Feedback works best when it answers three questions: <em>Where am I going? How am I going? Where to next?</em> (Hattie &amp; Timperley, 2007). Workplace learning depends on how well the workplace and the people who guide learners are prepared (Billett, 2001).</p>
+    </div>
+
+    <div class="free-box">
+      <p><strong>Free to use and adapt.</strong> Teachers, trainers and classmates are welcome to copy, change and use any part of this handbook for their own setting. A credit to the author is appreciated but not required.</p>
+    </div>
+
+    <h3>Trainee Details</h3>
+    <div class="table-scroll">
+      <table class="details-table">
+        <tbody>
+          <tr><th scope="row">Trainee Name / <span lang="ar" dir="rtl" class="ar">اسم المتدرب</span></th><td></td></tr>
+          <tr><th scope="row">College ID / <span lang="ar" dir="rtl" class="ar">الرقم الأكاديمي</span></th><td></td></tr>
+          <tr><th scope="row">Trade Track / <span lang="ar" dir="rtl" class="ar">التخصص</span></th><td>[ &nbsp; ] Welder (<span lang="ar" dir="rtl" class="ar">لحام</span>) &nbsp;&nbsp; [ &nbsp; ] Overhead Lines (<span lang="ar" dir="rtl" class="ar">خطوط هوائية</span>)</td></tr>
+          <tr><th scope="row">Host Utility / Contractor</th><td></td></tr>
+          <tr><th scope="row">Field Supervisor / <span lang="ar" dir="rtl" class="ar">المشرف الميداني</span></th><td></td></tr>
+          <tr><th scope="row">College Coach</th><td></td></tr>
+          <tr><th scope="row">Placement Dates / <span lang="ar" dir="rtl" class="ar">فترة التدريب</span></th><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="educ-category-bar">Section 1: 6-Month Placement Structure &amp; Grading Loop</div>
+  <div class="educ-book-card">
+    <p>This handbook bridges your 2-year technical and English college coursework with your 6-month Saudi utility co-op placement. English is assessed as a <strong>functional safety and technical tool</strong>: reading OEM manuals and Permits-to-Work, and giving clear radio and safety callouts.</p>
+
+    <ul class="timeline">
+      <li><span class="when">Before Month 1 · Supervisor orientation</span>Your college coach runs a three-day orientation for the field supervisors at your site. Supervisors learn the syllabus, the rubric and the logbook, and score sample logbook entries at each level before they assess a trainee. The orientation ends with a short quiz.</li>
+      <li><span class="when">Months 1–2 · Safety Gate &amp; Shadowing</span>You must reach <strong>Level 3 in HSE Compliance</strong> and master standard English safety and rigging commands before you perform live tasks under supervision.</li>
+      <li><span class="when">Monthly · Coach visit</span>Your college coach meets your field supervisor every month to review your logbook, check that reports are completed to specification and agree your next steps.</li>
+      <li><span class="when">Month 3 · Mid-Placement Review</span>Your field supervisor scores your performance using the PBL Rubric. Any score of <strong>1 or 2</strong> triggers a targeted 90-day coaching plan.</li>
+      <li><span class="when">Month 6 · Final Workplace Sign-Off (60% of grade)</span>Your supervisor completes the final rubric assessment, based on consistent field performance across Months 4–6.</li>
+      <li><span class="when">Campus Return · Graduation Defence (40% of grade)</span>You submit your <strong>English OJT Logbook</strong> and defend one completed real-world field project before college assessors. The assessors use <strong>the same rubric</strong> as your supervisor, so the workplace and the college judge your work against one standard.</li>
+    </ul>
+
+    <div class="gate-box" role="note">
+      <p><strong>CRITICAL SAFETY GATE (<span lang="ar" dir="rtl" class="ar">بوابة السلامة الحرجة</span>)</strong></p>
+      <p>Any score of <strong>1 (Emerging)</strong> in <em>HSE Compliance &amp; Permit-to-Work</em> triggers an immediate work pause and mandatory retraining, whatever your technical scores. Never guess at an English safety warning or specification sheet. Check the glossary or ask your supervisor first.</p>
+    </div>
+  </div>
+
+  <div class="educ-category-bar">Section 2: Who Does What</div>
+  <div class="educ-book-card">
+    <div class="table-scroll">
+      <table class="hb-table">
+        <thead><tr><th scope="col">Role</th><th scope="col">Responsibilities</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="acr">Trainee</th><td>Completes a logbook entry for each significant task, in English. Explains to the supervisor why each step is done. Reviews feedback and sets a next step.</td></tr>
+          <tr><th scope="row" class="acr">Field Supervisor</th><td>Assigns workplace tasks, guides through modelling, coaching and questioning, gives feedback on logbook entries, and scores the rubric at Month 3 and Month 6.</td></tr>
+          <tr><th scope="row" class="acr">College Coach</th><td>Runs the supervisor orientation, meets the supervisor monthly, checks that reports are completed to specification, and leads the coaching plan when a score of 1 or 2 is recorded.</td></tr>
+          <tr><th scope="row" class="acr">College Assessors</th><td>Assess the logbook and the graduation defence with the same rubric, and compare their scores with the supervisor's.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Guided learning strategies such as modelling, coaching, questioning, analogies and diagrams strengthen what trainees learn through everyday work (Billett, 2001).</p>
+  </div>
+
+  <div class="educ-category-bar">Section 3: Design Notes</div>
+  <div class="educ-book-card">
+    <h4>Why a signature is not enough</h4>
+    <p>Billett (2001) distinguishes between <em>mastery</em>, accepting knowledge only well enough to satisfy public performance, and <em>appropriation</em>, making it part of one's own practice. A supervisor's signature can record the first without showing the second. The rubric, the logbook and the campus defence are designed to show both.</p>
+    <h4>Why the logbook is process-oriented</h4>
+    <p>A portfolio without a clear purpose becomes a folder of work, and a product-oriented portfolio gives limited evidence of growth (Tolentino, 2009). Each logbook entry therefore follows the three feedback questions (Hattie &amp; Timperley, 2007). See <a href="logbook.html">Page 3</a>.</p>
+    <h4>Why one shared rubric</h4>
+    <p>A rubric that everyone knows gives teachers and learners a shared understanding of good work (Tolentino, 2009). Supervisors and college assessors use the same five criteria, and the orientation calibrates supervisors with sample entries. See <a href="rubric.html">Page 2</a>.</p>
+
+    <div class="refs">
+      <h4>References</h4>
+      <p>Billett, S. (2001). Learning through work: Workplace affordances and individual engagement. <em>Journal of Workplace Learning, 13</em>(5), 209–214. <a href="https://doi.org/10.1108/EUM0000000005548" target="_blank" rel="noopener noreferrer">https://doi.org/10.1108/EUM0000000005548</a></p>
+      <p>Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <em>Review of Educational Research, 77</em>(1), 81–112. <a href="https://doi.org/10.3102/003465430298487" target="_blank" rel="noopener noreferrer">https://doi.org/10.3102/003465430298487</a></p>
+      <p>Tolentino, L. R. (2009). Portfolio assessment: A celebration of learning. In C. Magno (Ed.), <em>The assessment handbook: PEMEA continuing education program</em> (Vol. 1, pp. 62–65). Philippine Educational Measurement and Evaluation Association. <a href="https://www.academia.edu/4019688/Portfolio_Assessment_A_Celebration_of_Learning" target="_blank" rel="noopener noreferrer">https://www.academia.edu/4019688/Portfolio_Assessment_A_Celebration_of_Learning</a></p>
+    </div>
+
+  </div>
+
+<nav class="hb-nav" aria-label="Handbook pages"><a href="index.html" aria-current="page">1. Placement Guide</a><a href="rubric.html">2. Assessment Rubric</a><a href="logbook.html">3. Logbook &amp; Glossary</a></nav>
+</div>
+
+<footer class="hb-footer">
+  Power Utility Co-op Training · Field Handbook (KSA) · Concept design by Costanzo Ferraro (2026), adapted from a placement portfolio book used at a Saudi vocational college.<br>
+  Free to use and adapt for any educational or training setting. A credit to the author is appreciated.
+</footer>
+
+</body>
+</html>

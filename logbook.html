@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logbook and Glossary · Power Utility Co-op Field Handbook</title>
+
+<style>
+  /* Self-contained styles (colours from the EDUC 5271 site; no external files) */
+  body { margin: 0; background: #ffffff; font-family: Arial, Helvetica, sans-serif; color: #001f5b; }
+  .educ-grade-books { max-width: 1200px; width: 100%; margin: 0 auto; padding: 20px; box-sizing: border-box; }
+  .educ-category-bar { max-width: 1150px; width: 100%; margin: 30px auto 0 auto; padding: 12px 18px; background: #DAA520; color: #001f5b; font-weight: bold; text-align: left; border-radius: 8px 8px 0 0; box-sizing: border-box; letter-spacing: 1px; text-transform: uppercase; }
+  .educ-category-bar .ar { text-transform: none; letter-spacing: 0; font-weight: bold; }
+  .educ-book-card { max-width: 1150px; width: 100%; margin: 0 auto 28px auto; padding: 28px; background: #002b7f; color: #ffffff; border-left: 2px solid #DAA520; border-right: 2px solid #DAA520; border-bottom: 2px solid #DAA520; box-sizing: border-box; }
+  .educ-book-card h1, .educ-book-card h2 { color: #DAA520; text-align: center; margin-top: 0; font-family: Georgia, "Times New Roman", serif; }
+  .educ-book-card h1 { font-size: 30px; margin-bottom: 6px; }
+  .educ-book-card h2 { font-size: 24px; margin-bottom: 18px; }
+  .educ-book-card h3 { color: #DAA520; font-family: Georgia, "Times New Roman", serif; font-size: 19px; margin: 26px 0 10px 0; }
+  .educ-book-card h4 { color: #DAA520; font-weight: bold; margin-top: 22px; margin-bottom: 8px; }
+  .educ-book-card p, .educ-book-card li { color: #ffffff; font-size: 16px; line-height: 1.6; }
+  .educ-book-card a { color: #DAA520; }
+  .educ-book-card a:hover { color: #ffffff; }
+  .educ-book-card strong { color: #DAA520; }
+  .subtitle { text-align: center; margin: 0 0 4px 0; }
+  .subtitle-ar { display: block; text-align: center; color: #DAA520; font-size: 18px; margin: 4px 0 0 0; }
+  .ar { font-family: "Noto Naskh Arabic", "Geeza Pro", "Arial", sans-serif; unicode-bidi: isolate; }
+  .ar-cell, .hb-table td.ar-cell, .hb-table th.ar-cell { text-align: right; direction: rtl; }
+
+  /* Navigation */
+  .hb-nav { max-width: 1150px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px 0; }
+  .hb-nav a { display: inline-block; padding: 8px 14px; border: 1px solid #DAA520; border-radius: 6px; background: #001a4d; color: #DAA520; text-decoration: none; font-weight: bold; font-size: 15px; }
+  .hb-nav a:hover { background: #DAA520; color: #001f5b; }
+  .hb-nav a[aria-current="page"] { background: #DAA520; color: #001f5b; }
+
+  /* Boxes */
+  .educ-book-meta, .educ-question-box, .educ-literacy-box { width: 100%; box-sizing: border-box; background: #001a4d; color: #ffffff; border: 1px solid #DAA520; padding: 14px 18px; margin: 18px 0; border-radius: 8px; }
+  .educ-book-meta p, .educ-question-box p, .educ-literacy-box p { margin: 6px 0; }
+  .gate-box { background: #3a0d12; border: 2px solid #e0565b; border-left: 8px solid #e0565b; border-radius: 8px; padding: 14px 18px; margin: 20px 0; }
+  .gate-box p { margin: 6px 0; }
+  .gate-box strong { color: #ffb3b5; }
+  .free-box { background: #0b3d1f; border: 1px solid #DAA520; border-left: 8px solid #DAA520; border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
+
+  /* Tables */
+  .table-scroll { width: 100%; overflow-x: auto; }
+  .hb-table, .rubric-table, .convert-table, .details-table, .record-table {
+    border-collapse: collapse; background: #001a4d; color: #ffffff; font-size: 15px; line-height: 1.5; }
+  .hb-table, .rubric-table, .details-table, .record-table { width: 100%; }
+  .rubric-table { min-width: 900px; }
+  .hb-table { min-width: 720px; }
+  .record-table { min-width: 760px; }
+  .hb-table th, .hb-table td, .rubric-table th, .rubric-table td, .convert-table th, .convert-table td,
+  .details-table th, .details-table td, .record-table th, .record-table td {
+    border: 1px solid #DAA520; padding: 10px 12px; vertical-align: top; text-align: left; }
+  .hb-table thead th, .rubric-table thead th, .convert-table thead th, .record-table thead th { background: #DAA520; color: #001f5b; font-weight: bold; }
+  .rubric-table thead th .hdr-sub, .hb-table thead th .hdr-sub { display: block; font-weight: normal; font-size: 13px; }
+  .rubric-table tbody th { width: 17%; font-weight: normal; }
+  .rubric-table tbody th strong { color: #DAA520; }
+  .rubric-table tbody th .ar { display: block; color: #ffffff; margin-top: 4px; }
+  .rubric-table td.score, .rubric-table thead th.score { width: 9%; text-align: center; white-space: nowrap; }
+  .rubric-table tr.total th, .rubric-table tr.total td { font-weight: bold; }
+  .rubric-table tr.gate th { border-left: 6px solid #e0565b; }
+  .rubric-table .added { color: #DAA520; }
+  .details-table th { width: 30%; color: #DAA520; }
+  .details-table td { height: 26px; }
+  .record-table td { height: 34px; text-align: center; }
+  .record-table th[scope="row"] { color: #DAA520; text-align: left; }
+  .convert-table { margin: 6px 0 16px 0; }
+  .convert-table th, .convert-table td { padding: 8px 18px; text-align: center; }
+  .hb-table td.acr, .hb-table th.acr { white-space: nowrap; font-weight: bold; color: #DAA520; }
+
+  /* Timeline */
+  .timeline { list-style: none; padding: 0; margin: 10px 0; }
+  .timeline li { border-left: 4px solid #DAA520; padding: 6px 0 10px 16px; margin: 0 0 6px 6px; }
+  .timeline .when { display: block; color: #DAA520; font-weight: bold; }
+
+  /* Logbook template */
+  .template { border: 2px dashed #DAA520; border-radius: 8px; padding: 16px 18px; margin: 18px 0; background: #001a4d; }
+  .template .q { color: #DAA520; font-weight: bold; margin: 14px 0 4px 0; }
+  .template .lines { border-bottom: 1px solid #6b7fae; height: 26px; margin: 4px 0; }
+  .example { border-left: 6px solid #DAA520; background: #00143d; padding: 12px 18px; margin: 18px 0; border-radius: 0 8px 8px 0; }
+  .example p { margin: 8px 0; }
+
+  .refs p { padding-left: 2em; text-indent: -2em; }
+  .hb-footer { max-width: 1150px; margin: 0 auto 30px auto; color: #001f5b; font-size: 14px; text-align: center; line-height: 1.6; }
+  .hb-footer a { color: #002b7f; }
+
+  @media (max-width: 800px) {
+    .educ-book-card { padding: 18px; }
+    .educ-book-card h1 { font-size: 24px; }
+  }
+  @media print {
+    .hb-nav { display: none; }
+    .table-scroll { overflow: visible; }
+    .rubric-table, .hb-table, .record-table { min-width: 0; }
+    .educ-book-card { page-break-inside: auto; }
+    tr { page-break-inside: avoid; }
+  }
+</style>
+
+</head>
+<body>
+<div class="educ-grade-books">
+<nav class="hb-nav" aria-label="Handbook pages"><a href="index.html">1. Placement Guide</a><a href="rubric.html">2. Assessment Rubric</a><a href="logbook.html" aria-current="page">3. Logbook &amp; Glossary</a></nav>
+
+  <div class="educ-category-bar">Field Handbook, Page 3 of 3 · English OJT Logbook</div>
+  <div class="educ-book-card">
+    <h2>English OJT Logbook · <span lang="ar" dir="rtl" class="ar">سجل التدريب على رأس العمل</span></h2>
+    <p>The logbook is the heart of your portfolio. It is <strong>not</strong> a list of signatures. It tells the story of how you learned each task, so that your supervisor, your coach and the college can see your growth (Tolentino, 2009). Write each entry in English. Use the glossary below for any term you are unsure of.</p>
+    <p>Every entry answers three questions (Hattie &amp; Timperley, 2007): <strong>Where am I going?</strong> &nbsp;<strong>How am I going?</strong> &nbsp;<strong>Where to next?</strong></p>
+
+    <div class="template">
+      <h4>Logbook Entry Template</h4>
+      <p>Entry No.: ____ &nbsp;&nbsp; Date: __________ &nbsp;&nbsp; Site: ______________ &nbsp;&nbsp; Rubric criteria covered: C1 / C2 / C3 / C4 / C5</p>
+      <p class="q">1. Where am I going? · The task and its success criteria</p>
+      <p>What was the task? What did a good result look like (tolerances, codes, safety checks, PTW conditions)?</p>
+      <div class="lines"></div><div class="lines"></div>
+      <p class="q">2. How am I going? · What I did, and the evidence</p>
+      <p>What did I do, step by step? Which English documents did I use (OEM manual, WPS, PTW)? What was the result of the inspection or check?</p>
+      <div class="lines"></div><div class="lines"></div><div class="lines"></div>
+      <p class="q">3. Why? · My explanation</p>
+      <p>Explain in English why the most important steps are done, and what could go wrong if they were skipped.</p>
+      <div class="lines"></div><div class="lines"></div>
+      <p class="q">4. Supervisor feedback</p>
+      <p>What was done well and why it matters; what needs to change.</p>
+      <div class="lines"></div><div class="lines"></div>
+      <p class="q">5. Where to next? · My next step</p>
+      <p>What will I practise or do differently next time? What do I need to learn or read?</p>
+      <div class="lines"></div><div class="lines"></div>
+      <p>Trainee signature: ______________ &nbsp;&nbsp; Supervisor signature: ______________ &nbsp;&nbsp; Coach checked (monthly): ______</p>
+    </div>
+
+    <h4>Worked example (illustration only)</h4>
+    <div class="example">
+      <p><strong>1. Where am I going?</strong> Make a root pass on a butt joint following the WPS. Success criteria: full fusion on both sides, no porosity, passes visual inspection; hot-work permit in place.</p>
+      <p><strong>2. How am I going?</strong> I checked the PTW and the hot-work permit, set the amps and volts from the WPS, cleaned the base metal and made the root pass. The visual check found slag in one area, so I chipped it clean and re-checked. The joint then passed.</p>
+      <p><strong>3. Why?</strong> The base metal must be clean because dirt and oil cause porosity, which weakens the joint. The WPS settings matter because too little heat stops the root pass fusing both sides.</p>
+      <p><strong>4. Supervisor feedback:</strong> Good preparation and correct settings. Slag was left because the angle changed near the end. Keep the angle steady through the whole pass.</p>
+      <p><strong>5. Where to next?</strong> Practise keeping a steady electrode angle on two practice joints this week, and read the WPS section on travel speed.</p>
+    </div>
+
+    <div class="gate-box" role="note">
+      <p><strong>Honesty rule.</strong> A copied or incomplete logbook scores Level 1 on Criterion 5. Write in your own words. Short, accurate English is better than long, copied English.</p>
+    </div>
+  </div>
+
+  <div class="educ-category-bar">Bilingual Acronym Glossary · <span lang="ar" dir="rtl" class="ar">مسرد الاختصارات ثنائي اللغة</span></div>
+  <div class="educ-book-card">
+    <p>Permitted on site as a quick-reference aid when reading Permits-to-Work, OEM equipment manuals and utility drawings.</p>
+    <h3>Safety, Compliance &amp; Training Acronyms</h3>
+    <div class="table-scroll">
+      <table class="hb-table">
+        <thead><tr><th scope="col">Acronym</th><th scope="col">English Full Term</th><th scope="col" class="ar-cell"><span lang="ar" dir="rtl" class="ar">الترجمة العربية</span></th><th scope="col">Field Meaning</th></tr></thead>
+        <tbody>
+<tr><th scope="row" class="acr">HSE</th><td>Health, Safety, and Environment</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الصحة والسلامة والبيئة</span></td><td>Site safety rules, hazard prevention, and environmental protection.</td></tr>
+<tr><th scope="row" class="acr">LOTO</th><td>Lockout / Tagout</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الإغلاق ووضع العلامات التحذيرية</span></td><td>Isolating and locking electrical or mechanical energy before work starts.</td></tr>
+<tr><th scope="row" class="acr">MSDS / SDS</th><td>Material Safety Data Sheet</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">نشرة بيانات السلامة للمواد</span></td><td>English sheet listing chemical hazards and handling rules (gases, oils).</td></tr>
+<tr><th scope="row" class="acr">PPE</th><td>Personal Protective Equipment</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">معدات الوقاية الشخصية</span></td><td>Arc-flash suits, insulated gloves, helmets, and fall-arrest harnesses.</td></tr>
+<tr><th scope="row" class="acr">PTW</th><td>Permit-to-Work</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">تصريح العمل</span></td><td>Written authorisation required before starting high-risk or energised tasks.</td></tr>
+<tr><th scope="row" class="acr">Co-op</th><td>Cooperative Education</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">التدريب التعاوني</span></td><td>Academic programme combining college study with workplace placement.</td></tr>
+<tr><th scope="row" class="acr">OJT</th><td>On-the-Job Training</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">التدريب على رأس العمل</span></td><td>Practical, supervised skills training at an active utility worksite.</td></tr>
+<tr><th scope="row" class="acr">PBL</th><td>Project-Based Learning</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">التعلم القائم على المشاريع</span></td><td>Learning and grading based on completing real-world workplace projects.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Technical &amp; Utility Industry Acronyms</h3>
+    <div class="table-scroll">
+      <table class="hb-table">
+        <thead><tr><th scope="col">Acronym</th><th scope="col">English Full Term</th><th scope="col" class="ar-cell"><span lang="ar" dir="rtl" class="ar">الترجمة العربية</span></th><th scope="col">Field Meaning</th></tr></thead>
+        <tbody>
+<tr><th scope="row" class="acr">ASME</th><td>American Society of Mechanical Engineers</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الجمعية الأمريكية للمهندسين الميكانيكيين</span></td><td>International code governing high-pressure pipe and structural welding.</td></tr>
+<tr><th scope="row" class="acr">AWS</th><td>American Welding Society</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">جمعية اللحام الأمريكية</span></td><td>Organisation setting structural welding codes (e.g., AWS D1.1).</td></tr>
+<tr><th scope="row" class="acr">NDT</th><td>Non-Destructive Testing</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الفحص غير الإتلافي</span></td><td>Checking weld quality (ultrasonic, X-ray, magnetic) without damaging it.</td></tr>
+<tr><th scope="row" class="acr">OEM</th><td>Original Equipment Manufacturer</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الشركة المصنعة للمعدات الأصلية</span></td><td>The brand that built the machine and wrote the official English manual.</td></tr>
+<tr><th scope="row" class="acr">SEC</th><td>Saudi Electricity Company</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الشركة السعودية للكهرباء</span></td><td>Saudi Arabia's main power utility (and National Grid SA for transmission).</td></tr>
+<tr><th scope="row" class="acr">WPS</th><td>Welding Procedure Specification</td><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">مواصفات إجراءات اللحام</span></td><td>Written recipe for a valid weld (amps, volts, filler rod, gas flow).</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Standard English Radio &amp; Safety Callouts</h3>
+    <div class="table-scroll">
+      <table class="hb-table">
+        <thead><tr><th scope="col">Callout</th><th scope="col">Meaning on Site</th></tr></thead>
+        <tbody>
+<tr><th scope="row" class="acr">Clear</th><td>Everyone and everything is out of the danger zone; the action can proceed.</td></tr>
+<tr><th scope="row" class="acr">Tension on</th><td>The conductor or rigging is now under load; stay clear of the line of pull.</td></tr>
+<tr><th scope="row" class="acr">Emergency stop</th><td>Stop all movement and work immediately.</td></tr>
+<tr><th scope="row" class="acr">3-way repeat-back</th><td>The sender gives an instruction, the receiver repeats it word for word, and the sender confirms it is correct before anyone acts.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="educ-category-bar">Trade-Specific Field Terminology · <span lang="ar" dir="rtl" class="ar">مصطلحات التخصص الميدانية</span></div>
+  <div class="educ-book-card">
+    <h3>Welding Track Terms · <span lang="ar" dir="rtl" class="ar">مصطلحات مسار اللحام</span></h3>
+    <div class="table-scroll">
+      <table class="hb-table">
+        <thead><tr><th scope="col">English Term</th><th scope="col" class="ar-cell"><span lang="ar" dir="rtl" class="ar">الترجمة العربية</span></th><th scope="col">Practical Meaning on Site</th></tr></thead>
+        <tbody>
+<tr><th scope="row" class="acr">Arc Blow</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">انحراف القوس الكهربائي</span></td><td>Uncontrolled deflection of the welding arc caused by magnetic fields.</td></tr>
+<tr><th scope="row" class="acr">Base Metal</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">المعدن الأساسي</span></td><td>The metal pieces being joined or cut during welding.</td></tr>
+<tr><th scope="row" class="acr">Filler Metal / Electrode</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">معدن الحشو / إلكترود اللحام</span></td><td>The rod or wire melted into the joint to form the weld.</td></tr>
+<tr><th scope="row" class="acr">Hot Work</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الأعمال الساخنة</span></td><td>Any work producing sparks or open flames (welding, grinding, cutting).</td></tr>
+<tr><th scope="row" class="acr">Porosity</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">المسامية</span></td><td>Tiny gas pockets trapped inside a weld, weakening the joint.</td></tr>
+<tr><th scope="row" class="acr">Root Pass</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">تمريرة الجذر</span></td><td>The first weld bead placed at the bottom of a joint to fuse both sides.</td></tr>
+<tr><th scope="row" class="acr">Slag</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الخبث</span></td><td>Solidified flux crust covering a weld that must be chipped clean.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Overhead Cable Technician Terms · <span lang="ar" dir="rtl" class="ar">مصطلحات مسار الخطوط الهوائية</span></h3>
+    <div class="table-scroll">
+      <table class="hb-table">
+        <thead><tr><th scope="col">English Term</th><th scope="col" class="ar-cell"><span lang="ar" dir="rtl" class="ar">الترجمة العربية</span></th><th scope="col">Practical Meaning on Site</th></tr></thead>
+        <tbody>
+<tr><th scope="row" class="acr">Clearance</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الخلوص (مسافة الأمان)</span></td><td>Minimum safe distance between energised lines and ground, structures, or crew.</td></tr>
+<tr><th scope="row" class="acr">Conductor</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الموصل الكهربائي</span></td><td>The overhead wire or cable carrying electrical current between poles or towers.</td></tr>
+<tr><th scope="row" class="acr">Crossarm</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">العارضة (ذراع البرج)</span></td><td>Horizontal beam mounted on a pole to support insulators and conductors.</td></tr>
+<tr><th scope="row" class="acr">Grounding / Earthing</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">التأريض</span></td><td>Connecting lines or equipment to the earth to safely discharge fault current.</td></tr>
+<tr><th scope="row" class="acr">Induced Voltage</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الجهد المستحث</span></td><td>Dangerous voltage created on a de-energised line running near a live line.</td></tr>
+<tr><th scope="row" class="acr">Insulator</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">العازل الكهربائي</span></td><td>Glass, ceramic, or polymer device preventing current from leaking to the pole.</td></tr>
+<tr><th scope="row" class="acr">Sag</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الترخيم (الارتخاء)</span></td><td>The vertical drop of a conductor between two poles, adjusted for temperature.</td></tr>
+<tr><th scope="row" class="acr">Span</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">البحر (المسافة بين عمودين)</span></td><td>The horizontal distance between two adjacent utility poles or towers.</td></tr>
+<tr><th scope="row" class="acr">Tension / Stringing</th><td class="ar-cell"><span lang="ar" dir="rtl" class="ar">الشد / مد الأسلاك</span></td><td>Pulling overhead conductors to exact mechanical force limits using a tensioner.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="refs">
+      <h4>References</h4>
+      <p>Billett, S. (2001). Learning through work: Workplace affordances and individual engagement. <em>Journal of Workplace Learning, 13</em>(5), 209–214. <a href="https://doi.org/10.1108/EUM0000000005548" target="_blank" rel="noopener noreferrer">https://doi.org/10.1108/EUM0000000005548</a></p>
+      <p>Hattie, J., &amp; Timperley, H. (2007). The power of feedback. <em>Review of Educational Research, 77</em>(1), 81–112. <a href="https://doi.org/10.3102/003465430298487" target="_blank" rel="noopener noreferrer">https://doi.org/10.3102/003465430298487</a></p>
+      <p>Tolentino, L. R. (2009). Portfolio assessment: A celebration of learning. In C. Magno (Ed.), <em>The assessment handbook: PEMEA continuing education program</em> (Vol. 1, pp. 62–65). Philippine Educational Measurement and Evaluation Association. <a href="https://www.academia.edu/4019688/Portfolio_Assessment_A_Celebration_of_Learning" target="_blank" rel="noopener noreferrer">https://www.academia.edu/4019688/Portfolio_Assessment_A_Celebration_of_Learning</a></p>
+    </div>
+
+  </div>
+
+<nav class="hb-nav" aria-label="Handbook pages"><a href="index.html">1. Placement Guide</a><a href="rubric.html">2. Assessment Rubric</a><a href="logbook.html" aria-current="page">3. Logbook &amp; Glossary</a></nav>
+</div>
+
+<footer class="hb-footer">
+  Power Utility Co-op Training · Field Handbook (KSA) · Concept design by Costanzo Ferraro (2026), adapted from a placement portfolio book used at a Saudi vocational college.<br>
+  Free to use and adapt for any educational or training setting. A credit to the author is appreciated.
+</footer>
+
+</body>
+</html>
